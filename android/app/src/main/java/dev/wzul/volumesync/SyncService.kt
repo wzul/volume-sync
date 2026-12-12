@@ -41,7 +41,7 @@ class SyncService : Service() {
         }
 
         startForeground(NOTIFICATION_ID, buildNotification(SyncEngine.currentState()))
-        return START_STICKY
+        return START_NOT_STICKY
     }
 
     override fun onDestroy() {
@@ -50,6 +50,15 @@ class SyncService : Service() {
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
+
+    /**
+     * Android 15 mengehadkan foreground service jenis dataSync kepada ~6 jam.
+     * Bila had dicapai sistem panggil method ini; berhenti dengan kemas.
+     */
+    override fun onTimeout(startId: Int, fgsType: Int) {
+        SyncEngine.disconnect()
+        stopSelf(startId)
+    }
 
     override fun onTaskRemoved(rootIntent: Intent?) {
         // Biarkan service berjalan; pengguna boleh hentikan melalui notifikasi.
