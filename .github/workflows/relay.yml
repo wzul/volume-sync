@@ -1,0 +1,29 @@
+name: Relay
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: relay
+
+      - name: Bina relay
+        run: cargo build --release --manifest-path relay/Cargo.toml
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Ujian hujung-ke-hujung
+        run: node scripts/test-relay.mjs

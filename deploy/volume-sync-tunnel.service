@@ -1,0 +1,16 @@
+[Unit]
+Description=Volume Sync tunnel (cloudflared, tunnel bernama)
+Documentation=https://github.com/wzul/volume-sync
+After=network-online.target volume-sync-relay.service
+Wants=network-online.target
+Requires=volume-sync-relay.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/cloudflared --no-autoupdate --config /etc/cloudflared/volume-sync.yml tunnel run
+Restart=always
+RestartSec=5
+TimeoutStartSec=60
+
+[Install]
+WantedBy=multi-user.target

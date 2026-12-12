@@ -1,0 +1,12 @@
+# /etc/cloudflared/volume-sync.yml
+# Ganti <UUID> dengan id tunnel anda (`cloudflared tunnel list`).
+tunnel: <UUID>
+credentials-file: /root/.cloudflared/<UUID>.json
+
+ingress:
+  - hostname: volume-sync.wanzul-hosting.com
+    service: http://127.0.0.1:8765
+    originRequest:
+      connectTimeout: 10s
+      keepAliveTimeout: 90s
+  - service: http_status:404

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Volume Sync</string>
+    <string name="tagline">Selaraskan volume media antara peranti Android melalui relay WebSocket.</string>
+
+    <string name="relay_title">Relay &amp; bilik</string>
+    <string name="hint_url">Alamat WebSocket (wss://…)</string>
+    <string name="hint_room">Bilik</string>
+    <string name="hint_name">Nama peranti</string>
+    <string name="host_info">Terbina dengan: %1$s</string>
+
+    <string name="connect">Sambung</string>
+    <string name="disconnect">Putuskan</string>
+    <string name="status_idle">Tidak disambung</string>
+    <string name="peers_connected">Bilik %1$s • %2$d peranti</string>
+    <string name="peers_idle">Bilik: %1$s</string>
+
+    <string name="volume_title">Volume media</string>
+    <string name="volume_hint">Ubah volume pada peranti ini dan semua peranti dalam bilik yang sama akan ikut berubah.</string>
+
+    <string name="footnote">Nota: peranti perlu dibenarkan berjalan di latar belakang (battery optimization off) supaya penyegerakan kekal. Jika “Jangan Ganggu” aktif, perubahan volume mungkin disekat oleh sistem.</string>
+</resources>
