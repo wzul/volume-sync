@@ -15,7 +15,7 @@ telefon lain dalam **bilik** yang sama turut turun.
 
 ## Muat turun
 
-Lihat [Releases](../../releases):
+Lihat [Releases](https://github.com/wzul/volume-sync/releases):
 
 | Fail | Saiz | Nota |
 | --- | --- | --- |
